@@ -8,3 +8,6 @@ __pycache__/
 .idea/
 .vscode/
 .DS_Store
+old_test_data/
+*.jsonl
+config/honeypot_accounts.json
