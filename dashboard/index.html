@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AD Honeypot Security Center</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #080c12;
+            color: #e6edf5;
+            min-height: 100vh;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+            background: #0d131c;
+            border-bottom: 1px solid #202b38;
+            padding: 22px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand h1 {
+            font-size: 25px;
+            letter-spacing: 0.5px;
+        }
+
+        .brand p {
+            margin-top: 6px;
+            color: #7f8da0;
+            font-size: 13px;
+        }
+
+        .live-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #6ee7a0;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #39d98a;
+            box-shadow: 0 0 10px #39d98a;
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+            padding: 28px;
+        }
+
+        /* =========================
+           STAT CARDS
+        ========================= */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .stat-card {
+            background: #0d131c;
+            border: 1px solid #202b38;
+            border-radius: 10px;
+            padding: 22px;
+            transition: 0.2s;
+        }
+
+        .stat-card:hover {
+            border-color: #344457;
+            transform: translateY(-2px);
+        }
+
+        .stat-label {
+            color: #7f8da0;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .stat-number {
+            font-size: 34px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .critical-number {
+            color: #ff6262;
+        }
+
+        .high-number {
+            color: #ff9b62;
+        }
+
+        /* =========================
+           SECTION
+        ========================= */
+
+        .section {
+            margin-top: 28px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .section-header h2 {
+            font-size: 19px;
+        }
+
+        .refresh-info {
+            color: #68788c;
+            font-size: 12px;
+        }
+
+        /* =========================
+           INCIDENTS
+        ========================= */
+
+        .incident-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .incident {
+            background: #0d131c;
+            border: 1px solid #252f3b;
+            border-left: 4px solid #ff5555;
+            border-radius: 8px;
+            padding: 18px;
+        }
+
+        .incident-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .incident-title {
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .severity {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .severity-critical {
+            background: #351719;
+            color: #ff6868;
+        }
+
+        .severity-high {
+            background: #38291b;
+            color: #ffad68;
+        }
+
+        .severity-medium {
+            background: #352f19;
+            color: #e5d36b;
+        }
+
+        .severity-low {
+            background: #193128;
+            color: #6ee7a0;
+        }
+
+        .incident-grid {
+            margin-top: 14px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .detail {
+            background: #090e15;
+            border: 1px solid #1c2632;
+            border-radius: 6px;
+            padding: 10px;
+        }
+
+        .detail-label {
+            color: #68788c;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        .detail-value {
+            margin-top: 5px;
+            font-size: 12px;
+            word-break: break-word;
+            color: #cbd5e1;
+        }
+
+        /* =========================
+           EVENTS
+        ========================= */
+
+        .event-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .event-panel {
+            background: #0d131c;
+            border: 1px solid #202b38;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .panel-title {
+            padding: 16px 18px;
+            border-bottom: 1px solid #202b38;
+            font-weight: bold;
+        }
+
+        .event {
+            padding: 13px 18px;
+            border-bottom: 1px solid #17212c;
+        }
+
+        .event:last-child {
+            border-bottom: none;
+        }
+
+        .event-main {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .event-name {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .event-time {
+            color: #68788c;
+            font-size: 10px;
+        }
+
+        .event-details {
+            margin-top: 6px;
+            color: #8290a2;
+            font-size: 11px;
+        }
+
+        /* =========================
+           EMPTY / ERROR
+        ========================= */
+
+        .message {
+            padding: 25px;
+            text-align: center;
+            color: #68788c;
+        }
+
+        .error {
+            color: #ff6868;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #526174;
+            font-size: 11px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1000px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .incident-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .event-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 18px;
+            }
+
+            .container {
+                padding: 18px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .incident-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .incident-top {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="brand">
+
+        <h1>AD Honeypot Security Center</h1>
+
+        <p>
+            Active Directory • Sysmon • Threat Correlation
+        </p>
+
+    </div>
+
+    <div class="live-status">
+
+        <span class="status-dot"></span>
+
+        LIVE
+
+    </div>
+
+</header>
+
+
+<main class="container">
+
+
+    <!-- =========================
+         STATISTICS
+    ========================== -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                AD EVENTS
+            </div>
+
+            <div
+                class="stat-number"
+                id="adEvents"
+            >
+                -
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                SYSMON EVENTS
+            </div>
+
+            <div
+                class="stat-number"
+                id="sysmonEvents"
+            >
+                -
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                CRITICAL INCIDENTS
+            </div>
+
+            <div
+                class="stat-number critical-number"
+                id="criticalIncidents"
+            >
+                -
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                TOTAL INCIDENTS
+            </div>
+
+            <div
+                class="stat-number"
+                id="totalIncidents"
+            >
+                -
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         INCIDENTS
+    ========================== -->
+
+    <section class="section">
+
+        <div class="section-header">
+
+            <h2>
+                Security Incidents
+            </h2>
+
+            <span
+                class="refresh-info"
+                id="lastUpdated"
+            >
+                Updating...
+            </span>
+
+        </div>
+
+
+        <div
+            class="incident-list"
+            id="incidentList"
+        >
+
+            <div class="message">
+                Loading incidents...
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         EVENTS
+    ========================== -->
+
+    <section class="section">
+
+        <div class="section-header">
+
+            <h2>
+                Recent Security Events
+            </h2>
+
+        </div>
+
+
+        <div class="event-columns">
+
+
+            <!-- AD EVENTS -->
+
+            <div class="event-panel">
+
+                <div class="panel-title">
+                    Active Directory Events
+                </div>
+
+                <div id="adEventList">
+
+                    <div class="message">
+                        Loading...
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SYSMON EVENTS -->
+
+            <div class="event-panel">
+
+                <div class="panel-title">
+                    Sysmon Process Events
+                </div>
+
+                <div id="sysmonEventList">
+
+                    <div class="message">
+                        Loading...
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<footer>
+
+    AD Honeypot Security Platform • SOC Monitoring Dashboard
+
+</footer>
+
+
+<script>
+
+    const API =
+        "http://127.0.0.1:8000";
+
+
+    /* =========================================
+       HELPER
+    ========================================= */
+
+    function escapeHtml(value) {
+
+        if (value === null || value === undefined) {
+            return "";
+        }
+
+        return String(value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+
+    function severityClass(severity) {
+
+        const value =
+            String(severity || "UNKNOWN").toLowerCase();
+
+        if (value === "critical") {
+            return "severity-critical";
+        }
+
+        if (value === "high") {
+            return "severity-high";
+        }
+
+        if (value === "medium") {
+            return "severity-medium";
+        }
+
+        return "severity-low";
+    }
+
+
+    /* =========================================
+       STATISTICS
+    ========================================= */
+
+    async function loadStatistics() {
+
+        try {
+
+            const response =
+                await fetch(
+                    API + "/statistics"
+                );
+
+            if (!response.ok) {
+                throw new Error(
+                    "Statistics request failed"
+                );
+            }
+
+            const data =
+                await response.json();
+
+
+            document.getElementById(
+                "adEvents"
+            ).textContent =
+                data.ad_events ?? 0;
+
+
+            document.getElementById(
+                "sysmonEvents"
+            ).textContent =
+                data.sysmon_events ?? 0;
+
+
+            document.getElementById(
+                "criticalIncidents"
+            ).textContent =
+                data.critical_incidents ?? 0;
+
+
+            document.getElementById(
+                "totalIncidents"
+            ).textContent =
+                data.total_incidents ?? 0;
+
+
+        } catch (error) {
+
+            console.error(
+                "Statistics error:",
+                error
+            );
+
+        }
+
+    }
+
+
+    /* =========================================
+       INCIDENTS
+    ========================================= */
+
+    async function loadIncidents() {
+
+        const container =
+            document.getElementById(
+                "incidentList"
+            );
+
+        try {
+
+            const response =
+                await fetch(
+                    API + "/incidents/latest"
+                );
+
+            if (!response.ok) {
+                throw new Error(
+                    "Incident request failed"
+                );
+            }
+
+            const incidents =
+                await response.json();
+
+
+            if (!incidents.length) {
+
+                container.innerHTML =
+                    '<div class="message">No incidents found.</div>';
+
+                return;
+            }
+
+
+            const latest =
+                incidents
+                    .slice()
+                    .reverse()
+                    .slice(0, 10);
+
+
+            container.innerHTML =
+                latest.map(
+                    incident => {
+
+                        const ad =
+                            incident.ad_event || {};
+
+                        const sysmon =
+                            incident.sysmon_event || {};
+
+                        const severity =
+                            incident.severity ||
+                            "UNKNOWN";
+
+
+                        return `
+
+                        <div class="incident">
+
+                            <div class="incident-top">
+
+                                <div class="incident-title">
+
+                                    ${escapeHtml(
+                                        incident.incident_type ||
+                                        "Security Incident"
+                                    )}
+
+                                </div>
+
+
+                                <span
+                                    class="severity
+                                    ${severityClass(severity)}"
+                                >
+
+                                    ${escapeHtml(
+                                        severity
+                                    )}
+
+                                </span>
+
+                            </div>
+
+
+                            <div class="incident-grid">
+
+
+                                <div class="detail">
+
+                                    <div class="detail-label">
+                                        Account
+                                    </div>
+
+                                    <div class="detail-value">
+
+                                        ${escapeHtml(
+                                            ad.username ||
+                                            "Unknown"
+                                        )}
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="detail">
+
+                                    <div class="detail-label">
+                                        Event
+                                    </div>
+
+                                    <div class="detail-value">
+
+                                        ${escapeHtml(
+                                            ad.event_type ||
+                                            "Unknown"
+                                        )}
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="detail">
+
+                                    <div class="detail-label">
+                                        Process
+                                    </div>
+
+                                    <div class="detail-value">
+
+                                        ${escapeHtml(
+                                            sysmon.image ||
+                                            "Unknown"
+                                        )}
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="detail">
+
+                                    <div class="detail-label">
+                                        Workstation
+                                    </div>
+
+                                    <div class="detail-value">
+
+                                        ${escapeHtml(
+                                            ad.workstation ||
+                                            "Unknown"
+                                        )}
+
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+                        </div>
+
+                        `;
+
+                    }
+                )
+                .join("");
+
+
+        } catch (error) {
+
+            console.error(
+                "Incident error:",
+                error
+            );
+
+            container.innerHTML =
+                '<div class="message error">Unable to load incidents from the API.</div>';
+
+        }
+
+    }
+
+
+    /* =========================================
+       AD EVENTS
+    ========================================= */
+
+    async function loadADEvents() {
+
+        const container =
+            document.getElementById(
+                "adEventList"
+            );
+
+        try {
+
+            const response =
+                await fetch(
+                    API + "/events/ad"
+                );
+
+            if (!response.ok) {
+                throw new Error(
+                    "AD event request failed"
+                );
+            }
+
+            const events =
+                await response.json();
+
+
+            if (!events.length) {
+
+                container.innerHTML =
+                    '<div class="message">No AD events.</div>';
+
+                return;
+            }
+
+
+            const latest =
+                events
+                    .slice()
+                    .reverse()
+                    .slice(0, 8);
+
+
+            container.innerHTML =
+                latest.map(
+                    event => {
+
+                        return `
+
+                        <div class="event">
+
+                            <div class="event-main">
+
+                                <div class="event-name">
+
+                                    ${escapeHtml(
+                                        event.event_type ||
+                                        "AD Event"
+                                    )}
+
+                                </div>
+
+                                <div class="event-time">
+
+                                    ${escapeHtml(
+                                        event.timestamp ||
+                                        ""
+                                    )}
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="event-details">
+
+                                Account:
+                                ${escapeHtml(
+                                    event.username ||
+                                    "Unknown"
+                                )}
+
+                                &nbsp; | &nbsp;
+
+                                Severity:
+                                ${escapeHtml(
+                                    event.severity ||
+                                    "Unknown"
+                                )}
+
+                            </div>
+
+                        </div>
+
+                        `;
+
+                    }
+                )
+                .join("");
+
+
+        } catch (error) {
+
+            console.error(
+                "AD event error:",
+                error
+            );
+
+            container.innerHTML =
+                '<div class="message error">Unable to load AD events.</div>';
+
+        }
+
+    }
+
+
+    /* =========================================
+       SYSMON EVENTS
+    ========================================= */
+
+    async function loadSysmonEvents() {
+
+        const container =
+            document.getElementById(
+                "sysmonEventList"
+            );
+
+        try {
+
+            const response =
+                await fetch(
+                    API + "/events/sysmon"
+                );
+
+            if (!response.ok) {
+                throw new Error(
+                    "Sysmon request failed"
+                );
+            }
+
+            const events =
+                await response.json();
+
+
+            if (!events.length) {
+
+                container.innerHTML =
+                    '<div class="message">No Sysmon events.</div>';
+
+                return;
+            }
+
+
+            const latest =
+                events
+                    .slice()
+                    .reverse()
+                    .slice(0, 8);
+
+
+            container.innerHTML =
+                latest.map(
+                    event => {
+
+                        return `
+
+                        <div class="event">
+
+                            <div class="event-main">
+
+                                <div class="event-name">
+
+                                    ${escapeHtml(
+                                        event.event_type ||
+                                        "PROCESS_CREATE"
+                                    )}
+
+                                </div>
+
+                                <div class="event-time">
+
+                                    ${escapeHtml(
+                                        event.timestamp ||
+                                        ""
+                                    )}
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="event-details">
+
+                                Process:
+                                ${escapeHtml(
+                                    event.image ||
+                                    "Unknown"
+                                )}
+
+                            </div>
+
+                        </div>
+
+                        `;
+
+                    }
+                )
+                .join("");
+
+
+        } catch (error) {
+
+            console.error(
+                "Sysmon event error:",
+                error
+            );
+
+            container.innerHTML =
+                '<div class="message error">Unable to load Sysmon events.</div>';
+
+        }
+
+    }
+
+
+    /* =========================================
+       REFRESH
+    ========================================= */
+
+    async function refreshDashboard() {
+
+        await Promise.all([
+
+            loadStatistics(),
+
+            loadIncidents(),
+
+            loadADEvents(),
+
+            loadSysmonEvents()
+
+        ]);
+
+
+        document.getElementById(
+            "lastUpdated"
+        ).textContent =
+            "Last updated: " +
+            new Date().toLocaleTimeString();
+
+    }
+
+
+    /* =========================================
+       START
+    ========================================= */
+
+    refreshDashboard();
+
+
+    /*
+        Refresh every 5 seconds.
+        This means new incidents generated
+        by the honeypot will appear automatically.
+    */
+
+    setInterval(
+        refreshDashboard,
+        5000
+    );
+
+</script>
+
+</body>
+</html>
