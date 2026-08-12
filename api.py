@@ -436,6 +436,40 @@ def get_statistics():
         "medium_honeypot_incidents": medium_incidents,
         "low_honeypot_incidents": low_incidents
     }
+# ============================================================
+# DNS SECURITY EVENTS
+# ============================================================
+
+@app.get("/dns-events")
+def get_dns_events():
+
+    connection = sqlite3.connect(DATABASE)
+    connection.row_factory = sqlite3.Row
+
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        SELECT
+            id,
+            timestamp,
+            source_ip,
+            domain,
+            status,
+            severity
+        FROM incidents
+        WHERE module = 'DNS'
+        ORDER BY id DESC
+        LIMIT 50
+    """)
+
+    events = cursor.fetchall()
+
+    connection.close()
+
+    return {
+        "events": [dict(event) for event in events]
+    }
+
 @app.get("/blocked-ips")
 def get_blocked_ips():
     conn = sqlite3.connect(DATABASE)
