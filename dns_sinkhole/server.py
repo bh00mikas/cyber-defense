@@ -2,7 +2,7 @@ from dnslib.server import DNSServer, BaseResolver
 from dnslib import DNSRecord, RR, QTYPE, A
 from datetime import datetime
 import socket
-
+import time
 
 def load_blacklist():
     with open("blacklist.txt", "r") as file:
@@ -90,6 +90,6 @@ server.start_thread()
 
 try:
     while server.isAlive():
-        pass
+        time.sleep(0.1)
 except KeyboardInterrupt:
-    server.stop()
+    pass

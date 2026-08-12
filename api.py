@@ -84,6 +84,10 @@ class SecurityEvent(BaseModel):
 
     username: str | None = None
 
+    domain: str | None = None
+
+    status: str | None = None
+
     attempts: int = 0
 
     severity: str
@@ -91,8 +95,6 @@ class SecurityEvent(BaseModel):
     action: str
 
     ban_duration: int = 0
-
-
 # ============================================================
 # ROOT
 # ============================================================
@@ -216,33 +218,41 @@ def receive_event(
     cursor = connection.cursor()
 
     cursor.execute("""
-        INSERT INTO incidents (
-            timestamp,
-            source_ip,
-            username,
-            attempts,
-            severity,
-            action,
-            ban_duration
-        )
-        VALUES (
-            datetime('now'),
-            ?,
-            ?,
-            ?,
-            ?,
-            ?,
-            ?
-        )
-    """, (
-        event.source_ip,
-        event.username,
-        event.attempts,
-        event.severity,
-        event.action,
-        event.ban_duration
-    ))
-
+    INSERT INTO incidents (
+        timestamp,
+        source_ip,
+        username,
+        module,
+        domain,
+        status,
+        attempts,
+        severity,
+        action,
+        ban_duration
+    )
+    VALUES (
+        datetime('now'),
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?
+    )
+""", (
+    event.source_ip,
+    event.username,
+    event.module,
+    event.domain,
+    event.status,
+    event.attempts,
+    event.severity,
+    event.action,
+    event.ban_duration
+))
     connection.commit()
 
     incident_id = cursor.lastrowid
@@ -280,38 +290,80 @@ def verify_api_key(
 def get_statistics():
 
     # =========================
-    # SSH DEFENDER STATISTICS
+    # DATABASE CONNECTION
     # =========================
 
     conn = sqlite3.connect(DATABASE)
     conn.row_factory = sqlite3.Row
     cursor = conn.cursor()
 
+    # =========================
+    # SSH DEFENDER STATISTICS
+    # =========================
+
     cursor.execute("""
         SELECT COUNT(*) AS total
         FROM incidents
+        WHERE module IS NULL OR module = 'SSH'
     """)
     total_ssh_incidents = cursor.fetchone()["total"]
 
     cursor.execute("""
         SELECT COUNT(*) AS total
         FROM incidents
-        WHERE severity = 'HIGH'
+        WHERE (module IS NULL OR module = 'SSH')
+          AND severity = 'HIGH'
     """)
     high_severity_incidents = cursor.fetchone()["total"]
 
     cursor.execute("""
         SELECT COUNT(*) AS total
         FROM incidents
-        WHERE action = 'BLOCKED'
+        WHERE (module IS NULL OR module = 'SSH')
+          AND action = 'BLOCKED'
     """)
     blocked_incidents = cursor.fetchone()["total"]
 
     cursor.execute("""
         SELECT COUNT(DISTINCT source_ip) AS total
         FROM incidents
+        WHERE module IS NULL OR module = 'SSH'
     """)
     unique_attackers = cursor.fetchone()["total"]
+
+    # =========================
+    # DNS STATISTICS
+    # =========================
+
+    cursor.execute("""
+        SELECT COUNT(*) AS total
+        FROM incidents
+        WHERE module = 'DNS'
+    """)
+    dns_events = cursor.fetchone()["total"]
+
+    cursor.execute("""
+        SELECT COUNT(*) AS total
+        FROM incidents
+        WHERE module = 'DNS'
+          AND status = 'BLOCKED'
+    """)
+    blocked_dns_events = cursor.fetchone()["total"]
+
+    cursor.execute("""
+        SELECT COUNT(DISTINCT domain) AS total
+        FROM incidents
+        WHERE module = 'DNS'
+          AND domain IS NOT NULL
+    """)
+    unique_dns_domains = cursor.fetchone()["total"]
+
+    cursor.execute("""
+        SELECT COUNT(DISTINCT source_ip) AS total
+        FROM incidents
+        WHERE module = 'DNS'
+    """)
+    unique_dns_clients = cursor.fetchone()["total"]
 
     conn.close()
 
@@ -320,7 +372,11 @@ def get_statistics():
     # =========================
 
     ad_events = read_jsonl_file(AD_EVENTS_FILE)
-    sysmon_events = read_jsonl_file(SYSMON_EVENTS_FILE)
+
+    sysmon_events = read_jsonl_file(
+        SYSMON_EVENTS_FILE
+    )
+
     honeypot_incidents = read_jsonl_file(
         HONEYPOT_INCIDENTS_FILE
     )
@@ -353,17 +409,29 @@ def get_statistics():
     # =========================
 
     return {
+
         # SSH Defender
         "total_incidents": total_ssh_incidents,
         "high_severity_incidents": high_severity_incidents,
         "blocked_incidents": blocked_incidents,
         "unique_attackers": unique_attackers,
 
+        # DNS Threat Intelligence
+        "dns_events": dns_events,
+        "blocked_dns_events": blocked_dns_events,
+        "unique_dns_domains": unique_dns_domains,
+        "unique_dns_clients": unique_dns_clients,
+
         # Honeypot
         "ad_events": len(ad_events),
         "sysmon_events": len(sysmon_events),
+
         "critical_incidents": critical_incidents,
-        "honeypot_incidents": len(honeypot_incidents),
+
+        "honeypot_incidents": len(
+            honeypot_incidents
+        ),
+
         "high_honeypot_incidents": high_incidents,
         "medium_honeypot_incidents": medium_incidents,
         "low_honeypot_incidents": low_incidents
