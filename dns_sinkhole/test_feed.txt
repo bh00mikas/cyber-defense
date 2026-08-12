@@ -1,0 +1,3 @@
+malware-test.example
+phishing-test.example
+badsite.test
