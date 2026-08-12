@@ -4,6 +4,41 @@ from pydantic import BaseModel
 from dotenv import load_dotenv
 import sqlite3
 import os
+import json
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+AD_EVENTS_FILE = os.path.join(BASE_DIR, "ad_events.jsonl")
+SYSMON_EVENTS_FILE = os.path.join(BASE_DIR, "sysmon_events.jsonl")
+HONEYPOT_INCIDENTS_FILE = os.path.join(
+    BASE_DIR,
+    "security_incidents.jsonl"
+)
+
+
+def read_jsonl_file(filename):
+    data = []
+
+    if not os.path.exists(filename):
+        return data
+
+    try:
+        with open(filename, "r", encoding="utf-8") as file:
+            for line in file:
+                line = line.strip()
+
+                if not line:
+                    continue
+
+                try:
+                    data.append(json.loads(line))
+                except json.JSONDecodeError:
+                    continue
+
+    except Exception as error:
+        print(f"Error reading {filename}: {error}")
+
+    return data
 
 load_dotenv()
 
@@ -121,7 +156,10 @@ def get_incidents():
         ]
     }
 
-
+@app.get("/incidents/latest")
+def get_latest_honeypot_incidents():
+    incidents = read_jsonl_file(HONEYPOT_INCIDENTS_FILE)
+    return incidents[-20:]
 # ============================================================
 # SINGLE INCIDENT
 # ============================================================
@@ -239,99 +277,96 @@ def verify_api_key(
 # ============================================================
 
 @app.get("/statistics")
-def statistics():
+def get_statistics():
 
-    connection = get_database_connection()
+    # =========================
+    # SSH DEFENDER STATISTICS
+    # =========================
 
-    cursor = connection.cursor()
-
-    # Total incidents
+    conn = sqlite3.connect(DATABASE)
+    conn.row_factory = sqlite3.Row
+    cursor = conn.cursor()
 
     cursor.execute("""
-        SELECT COUNT(*)
+        SELECT COUNT(*) AS total
         FROM incidents
     """)
-
-    total_incidents = cursor.fetchone()[0]
-
-
-    # High severity incidents
+    total_ssh_incidents = cursor.fetchone()["total"]
 
     cursor.execute("""
-        SELECT COUNT(*)
+        SELECT COUNT(*) AS total
         FROM incidents
         WHERE severity = 'HIGH'
     """)
-
-    high_severity = cursor.fetchone()[0]
-
-
-    # Total blocked incidents
+    high_severity_incidents = cursor.fetchone()["total"]
 
     cursor.execute("""
-        SELECT COUNT(*)
+        SELECT COUNT(*) AS total
         FROM incidents
         WHERE action = 'BLOCKED'
     """)
-
-    blocked_incidents = cursor.fetchone()[0]
-
-
-    # Unique attacking IPs
+    blocked_incidents = cursor.fetchone()["total"]
 
     cursor.execute("""
-        SELECT COUNT(DISTINCT source_ip)
+        SELECT COUNT(DISTINCT source_ip) AS total
         FROM incidents
     """)
+    unique_attackers = cursor.fetchone()["total"]
 
-    unique_attackers = cursor.fetchone()[0]
+    conn.close()
 
+    # =========================
+    # HONEYPOT STATISTICS
+    # =========================
 
-    # Total failed attempts
+    ad_events = read_jsonl_file(AD_EVENTS_FILE)
+    sysmon_events = read_jsonl_file(SYSMON_EVENTS_FILE)
+    honeypot_incidents = read_jsonl_file(
+        HONEYPOT_INCIDENTS_FILE
+    )
 
-    cursor.execute("""
-        SELECT COALESCE(SUM(attempts), 0)
-        FROM incidents
-    """)
+    critical_incidents = 0
+    high_incidents = 0
+    medium_incidents = 0
+    low_incidents = 0
 
-    total_attempts = cursor.fetchone()[0]
+    for incident in honeypot_incidents:
 
+        severity = str(
+            incident.get("severity", "")
+        ).upper()
 
-    # Top attacking IP
+        if severity == "CRITICAL":
+            critical_incidents += 1
 
-    cursor.execute("""
-        SELECT
-            source_ip,
-            COUNT(*) AS attack_count
-        FROM incidents
-        GROUP BY source_ip
-        ORDER BY attack_count DESC
-        LIMIT 1
-    """)
+        elif severity == "HIGH":
+            high_incidents += 1
 
-    top_attacker = cursor.fetchone()
+        elif severity == "MEDIUM":
+            medium_incidents += 1
 
+        elif severity == "LOW":
+            low_incidents += 1
 
-    connection.close()
-
+    # =========================
+    # COMBINED RESPONSE
+    # =========================
 
     return {
-
-        "total_incidents": total_incidents,
-
-        "high_severity_incidents": high_severity,
-
+        # SSH Defender
+        "total_incidents": total_ssh_incidents,
+        "high_severity_incidents": high_severity_incidents,
         "blocked_incidents": blocked_incidents,
-
         "unique_attackers": unique_attackers,
 
-        "total_failed_attempts": total_attempts,
-
-        "top_attacker": (
-            dict(top_attacker)
-            if top_attacker
-            else None
-        )
+        # Honeypot
+        "ad_events": len(ad_events),
+        "sysmon_events": len(sysmon_events),
+        "critical_incidents": critical_incidents,
+        "honeypot_incidents": len(honeypot_incidents),
+        "high_honeypot_incidents": high_incidents,
+        "medium_honeypot_incidents": medium_incidents,
+        "low_honeypot_incidents": low_incidents
     }
 @app.get("/blocked-ips")
 def get_blocked_ips():
@@ -370,3 +405,17 @@ def get_blocked_ips():
         "count": len(blocked_ips),
         "blocked_ips": blocked_ips
     }
+@app.get("/events/ad")
+def get_ad_events():
+    return read_jsonl_file(AD_EVENTS_FILE)
+
+
+@app.get("/events/sysmon")
+def get_sysmon_events():
+    return read_jsonl_file(SYSMON_EVENTS_FILE)
+
+
+@app.get("/incidents/latest")
+def get_latest_honeypot_incidents():
+    incidents = read_jsonl_file(HONEYPOT_INCIDENTS_FILE)
+    return incidents[-20:]

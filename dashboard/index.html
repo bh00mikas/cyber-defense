@@ -1,10 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>AD Honeypot Security Center</title>
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>SentinelX Security Center</title>
 
     <style>
 
@@ -21,14 +26,11 @@
             min-height: 100vh;
         }
 
-        /* =========================
-           HEADER
-        ========================= */
-
         header {
             background: #0d131c;
             border-bottom: 1px solid #202b38;
             padding: 22px 30px;
+
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -49,6 +51,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
+
             color: #6ee7a0;
             font-size: 13px;
             font-weight: bold;
@@ -62,24 +65,23 @@
             box-shadow: 0 0 10px #39d98a;
         }
 
-        /* =========================
-           MAIN
-        ========================= */
-
         .container {
             max-width: 1400px;
             margin: auto;
             padding: 28px;
         }
 
-        /* =========================
-           STAT CARDS
-        ========================= */
+        .section-title {
+            margin: 28px 0 15px;
+            font-size: 17px;
+            color: #d9e2ec;
+        }
 
         .stats {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 18px;
+            margin-bottom: 25px;
         }
 
         .stat-card {
@@ -109,149 +111,81 @@
         }
 
         .critical-number {
-            color: #ff6262;
+            color: #ff6b6b;
         }
 
-        .high-number {
-            color: #ff9b62;
-        }
-
-        /* =========================
-           SECTION
-        ========================= */
-
-        .section {
-            margin-top: 28px;
-        }
-
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-        }
-
-        .section-header h2 {
-            font-size: 19px;
-        }
-
-        .refresh-info {
-            color: #68788c;
-            font-size: 12px;
-        }
-
-        /* =========================
-           INCIDENTS
-        ========================= */
-
-        .incident-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .incident {
-            background: #0d131c;
-            border: 1px solid #252f3b;
-            border-left: 4px solid #ff5555;
-            border-radius: 8px;
-            padding: 18px;
-        }
-
-        .incident-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .incident-title {
-            font-weight: bold;
-            font-size: 15px;
-        }
-
-        .severity {
-            display: inline-block;
-            padding: 5px 9px;
-            border-radius: 4px;
-            font-size: 11px;
-            font-weight: bold;
-        }
-
-        .severity-critical {
-            background: #351719;
-            color: #ff6868;
-        }
-
-        .severity-high {
-            background: #38291b;
-            color: #ffad68;
-        }
-
-        .severity-medium {
-            background: #352f19;
-            color: #e5d36b;
-        }
-
-        .severity-low {
-            background: #193128;
-            color: #6ee7a0;
-        }
-
-        .incident-grid {
-            margin-top: 14px;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-        }
-
-        .detail {
-            background: #090e15;
-            border: 1px solid #1c2632;
-            border-radius: 6px;
-            padding: 10px;
-        }
-
-        .detail-label {
-            color: #68788c;
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.7px;
-        }
-
-        .detail-value {
-            margin-top: 5px;
-            font-size: 12px;
-            word-break: break-word;
-            color: #cbd5e1;
-        }
-
-        /* =========================
-           EVENTS
-        ========================= */
-
-        .event-columns {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        .event-panel {
+        .panel {
             background: #0d131c;
             border: 1px solid #202b38;
             border-radius: 10px;
-            overflow: hidden;
+            padding: 22px;
+            margin-bottom: 22px;
         }
 
-        .panel-title {
-            padding: 16px 18px;
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .panel-header h2 {
+            font-size: 17px;
+        }
+
+        .panel-header span {
+            color: #7f8da0;
+            font-size: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            color: #7f8da0;
+            font-size: 11px;
+            text-transform: uppercase;
+            padding: 12px;
             border-bottom: 1px solid #202b38;
+        }
+
+        td {
+            padding: 13px 12px;
+            font-size: 13px;
+            border-bottom: 1px solid #17202b;
+        }
+
+        tr:hover {
+            background: #111923;
+        }
+
+        .status-blocked {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 10px;
             font-weight: bold;
+            background: #32191d;
+            color: #ff7373;
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .event-list {
+            max-height: 350px;
+            overflow-y: auto;
         }
 
         .event {
-            padding: 13px 18px;
-            border-bottom: 1px solid #17212c;
+            border-bottom: 1px solid #202b38;
+            padding: 13px 0;
         }
 
         .event:last-child {
@@ -261,7 +195,7 @@
         .event-main {
             display: flex;
             justify-content: space-between;
-            gap: 10px;
+            gap: 15px;
         }
 
         .event-name {
@@ -270,61 +204,114 @@
         }
 
         .event-time {
-            color: #68788c;
-            font-size: 10px;
+            font-size: 11px;
+            color: #68788b;
         }
 
         .event-details {
-            margin-top: 6px;
-            color: #8290a2;
-            font-size: 11px;
+            margin-top: 7px;
+            color: #8795a5;
+            font-size: 12px;
         }
 
-        /* =========================
-           EMPTY / ERROR
-        ========================= */
+        .incident-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .incident {
+            border: 1px solid #202b38;
+            border-radius: 8px;
+            padding: 15px;
+            background: #0a1017;
+        }
+
+        .incident-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .incident-title {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .incident-severity {
+            font-size: 10px;
+            font-weight: bold;
+            padding: 5px 8px;
+            border-radius: 5px;
+        }
+
+        .severity-critical {
+            background: #40191e;
+            color: #ff6b6b;
+        }
+
+        .severity-high {
+            background: #392b16;
+            color: #ffb84d;
+        }
+
+        .severity-medium {
+            background: #302d17;
+            color: #e8d35a;
+        }
+
+        .severity-low {
+            background: #162b24;
+            color: #6ee7a0;
+        }
+
+        .incident-details {
+            margin-top: 12px;
+            color: #8c9aaa;
+            font-size: 12px;
+        }
+
+        .incident-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
 
         .message {
-            padding: 25px;
-            text-align: center;
-            color: #68788c;
+            color: #7f8da0;
+            font-size: 13px;
+            padding: 15px 0;
         }
 
         .error {
-            color: #ff6868;
+            color: #ff7373;
         }
 
-        /* =========================
-           FOOTER
-        ========================= */
-
-        footer {
+        .footer {
             text-align: center;
-            padding: 25px;
-            color: #526174;
+            color: #536273;
             font-size: 11px;
+            padding: 20px;
         }
 
-        /* =========================
-           RESPONSIVE
-        ========================= */
-
-        @media (max-width: 1000px) {
+        @media (max-width: 900px) {
 
             .stats {
                 grid-template-columns: repeat(2, 1fr);
             }
 
-            .incident-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .event-columns {
+            .event-grid {
                 grid-template-columns: 1fr;
             }
+
         }
 
         @media (max-width: 600px) {
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
 
             header {
                 padding: 18px;
@@ -334,22 +321,12 @@
                 padding: 18px;
             }
 
-            .stats {
-                grid-template-columns: 1fr;
-            }
-
-            .incident-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .incident-top {
-                flex-direction: column;
-                align-items: flex-start;
-            }
         }
 
     </style>
+
 </head>
+
 
 <body>
 
@@ -357,19 +334,22 @@
 
     <div class="brand">
 
-        <h1>AD Honeypot Security Center</h1>
+        <h1>
+            SentinelX Security Center
+        </h1>
 
         <p>
-            Active Directory • Sysmon • Threat Correlation
+            Integrated SSH Defender &amp; Active Directory Honeypot
         </p>
 
     </div>
+
 
     <div class="live-status">
 
         <span class="status-dot"></span>
 
-        LIVE
+        LIVE MONITORING
 
     </div>
 
@@ -379,11 +359,17 @@
 <main class="container">
 
 
-    <!-- =========================
-         STATISTICS
-    ========================== -->
+    <!-- =========================================
+         HONEYPOT STATISTICS
+    ========================================= -->
+
+    <div class="section-title">
+        Active Directory &amp; Sysmon
+    </div>
+
 
     <section class="stats">
+
 
         <div class="stat-card">
 
@@ -393,9 +379,8 @@
 
             <div
                 class="stat-number"
-                id="adEvents"
-            >
-                -
+                id="adEvents">
+                0
             </div>
 
         </div>
@@ -409,9 +394,8 @@
 
             <div
                 class="stat-number"
-                id="sysmonEvents"
-            >
-                -
+                id="sysmonEvents">
+                0
             </div>
 
         </div>
@@ -425,9 +409,8 @@
 
             <div
                 class="stat-number critical-number"
-                id="criticalIncidents"
-            >
-                -
+                id="criticalIncidents">
+                0
             </div>
 
         </div>
@@ -436,38 +419,110 @@
         <div class="stat-card">
 
             <div class="stat-label">
-                TOTAL INCIDENTS
+                HONEYPOT INCIDENTS
             </div>
 
             <div
                 class="stat-number"
-                id="totalIncidents"
-            >
-                -
+                id="honeypotTotalIncidents">
+                0
             </div>
 
         </div>
 
+
     </section>
 
 
-    <!-- =========================
-         INCIDENTS
-    ========================== -->
+    <!-- =========================================
+         SSH STATISTICS
+    ========================================= -->
 
-    <section class="section">
+    <div class="section-title">
+        SSH Defender
+    </div>
 
-        <div class="section-header">
+
+    <section class="stats">
+
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                SSH INCIDENTS
+            </div>
+
+            <div
+                class="stat-number"
+                id="sshTotalIncidents">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                SSH HIGH SEVERITY
+            </div>
+
+            <div
+                class="stat-number"
+                id="sshHighSeverity">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                BLOCKED ATTACKS
+            </div>
+
+            <div
+                class="stat-number"
+                id="sshBlockedAttacks">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                UNIQUE ATTACKERS
+            </div>
+
+            <div
+                class="stat-number"
+                id="sshUniqueAttackers">
+                0
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =========================================
+         HONEYPOT INCIDENTS
+    ========================================= -->
+
+    <section class="panel">
+
+        <div class="panel-header">
 
             <h2>
-                Security Incidents
+                Honeypot Security Incidents
             </h2>
 
-            <span
-                class="refresh-info"
-                id="lastUpdated"
-            >
-                Updating...
+            <span id="lastUpdated">
+                Loading...
             </span>
 
         </div>
@@ -475,8 +530,7 @@
 
         <div
             class="incident-list"
-            id="incidentList"
-        >
+            id="incidentList">
 
             <div class="message">
                 Loading incidents...
@@ -487,91 +541,249 @@
     </section>
 
 
-    <!-- =========================
-         EVENTS
-    ========================== -->
+    <!-- =========================================
+         SSH INCIDENTS
+    ========================================= -->
 
-    <section class="section">
+    <section class="panel">
 
-        <div class="section-header">
+        <div class="panel-header">
 
             <h2>
-                Recent Security Events
+                SSH Security Incidents
             </h2>
+
+            <span>
+                Live
+            </span>
 
         </div>
 
 
-        <div class="event-columns">
+        <div style="overflow-x:auto;">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Source IP
+                        </th>
+
+                        <th>
+                            Username
+                        </th>
+
+                        <th>
+                            Attempts
+                        </th>
+
+                        <th>
+                            Severity
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                        <th>
+                            Timestamp
+                        </th>
+
+                    </tr>
+
+                </thead>
 
 
-            <!-- AD EVENTS -->
+                <tbody id="sshIncidentTable">
 
-            <div class="event-panel">
+                    <tr>
 
-                <div class="panel-title">
-                    Active Directory Events
-                </div>
+                        <td colspan="6">
+                            Loading SSH incidents...
+                        </td>
 
-                <div id="adEventList">
+                    </tr>
 
-                    <div class="message">
-                        Loading...
-                    </div>
+                </tbody>
 
-                </div>
-
-            </div>
-
-
-            <!-- SYSMON EVENTS -->
-
-            <div class="event-panel">
-
-                <div class="panel-title">
-                    Sysmon Process Events
-                </div>
-
-                <div id="sysmonEventList">
-
-                    <div class="message">
-                        Loading...
-                    </div>
-
-                </div>
-
-            </div>
-
+            </table>
 
         </div>
 
     </section>
 
 
+    <!-- =========================================
+         BLOCKED IPS
+    ========================================= -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+
+            <h2>
+                Blocked IP Addresses
+            </h2>
+
+            <span id="blocked-count">
+                0 blocked
+            </span>
+
+        </div>
+
+
+        <div style="overflow-x:auto;">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Source IP
+                        </th>
+
+                        <th>
+                            Attempts
+                        </th>
+
+                        <th>
+                            Severity
+                        </th>
+
+                        <th>
+                            Ban Duration
+                        </th>
+
+                        <th>
+                            Last Attack
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="blocked-ip-table">
+
+                    <tr>
+
+                        <td colspan="6">
+                            Loading blocked IPs...
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         AD + SYSMON EVENTS
+    ========================================= -->
+
+    <div class="event-grid">
+
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <h2>
+                    Active Directory Events
+                </h2>
+
+                <span>
+                    Live
+                </span>
+
+            </div>
+
+
+            <div
+                class="event-list"
+                id="adEventList">
+
+                <div class="message">
+                    Loading AD events...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <h2>
+                    Sysmon Events
+                </h2>
+
+                <span>
+                    Live
+                </span>
+
+            </div>
+
+
+            <div
+                class="event-list"
+                id="sysmonEventList">
+
+                <div class="message">
+                    Loading Sysmon events...
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </div>
+
+
 </main>
 
 
-<footer>
+<div class="footer">
 
-    AD Honeypot Security Platform • SOC Monitoring Dashboard
+    SentinelX Cyber Defense Platform
 
-</footer>
+</div>
 
 
 <script>
 
     const API =
-        "http://127.0.0.1:8000";
+        "http://192.168.56.103:8000";
 
 
     /* =========================================
-       HELPER
+       HELPERS
     ========================================= */
 
     function escapeHtml(value) {
 
-        if (value === null || value === undefined) {
+        if (value === null ||
+            value === undefined) {
+
             return "";
+
         }
 
         return String(value)
@@ -580,13 +792,15 @@
             .replace(/>/g, "&gt;")
             .replace(/"/g, "&quot;")
             .replace(/'/g, "&#039;");
+
     }
 
 
     function severityClass(severity) {
 
         const value =
-            String(severity || "UNKNOWN").toLowerCase();
+            String(severity || "")
+                .toLowerCase();
 
         if (value === "critical") {
             return "severity-critical";
@@ -601,11 +815,12 @@
         }
 
         return "severity-low";
+
     }
 
 
     /* =========================================
-       STATISTICS
+       COMBINED STATISTICS
     ========================================= */
 
     async function loadStatistics() {
@@ -614,7 +829,7 @@
 
             const response =
                 await fetch(
-                    API + "/statistics"
+                    `${API}/statistics`
                 );
 
             if (!response.ok) {
@@ -646,9 +861,33 @@
 
 
             document.getElementById(
-                "totalIncidents"
+                "honeypotTotalIncidents"
+            ).textContent =
+                data.honeypot_incidents ?? 0;
+
+
+            document.getElementById(
+                "sshTotalIncidents"
             ).textContent =
                 data.total_incidents ?? 0;
+
+
+            document.getElementById(
+                "sshHighSeverity"
+            ).textContent =
+                data.high_severity_incidents ?? 0;
+
+
+            document.getElementById(
+                "sshBlockedAttacks"
+            ).textContent =
+                data.blocked_incidents ?? 0;
+
+
+            document.getElementById(
+                "sshUniqueAttackers"
+            ).textContent =
+                data.unique_attackers ?? 0;
 
 
         } catch (error) {
@@ -664,28 +903,33 @@
 
 
     /* =========================================
-       INCIDENTS
+       HONEYPOT INCIDENTS
     ========================================= */
 
-    async function loadIncidents() {
+    async function loadHoneypotIncidents() {
 
         const container =
             document.getElementById(
                 "incidentList"
             );
 
+
         try {
 
             const response =
                 await fetch(
-                    API + "/incidents/latest"
+                    `${API}/incidents/latest`
                 );
 
+
             if (!response.ok) {
+
                 throw new Error(
-                    "Incident request failed"
+                    "Honeypot incident request failed"
                 );
+
             }
+
 
             const incidents =
                 await response.json();
@@ -694,159 +938,133 @@
             if (!incidents.length) {
 
                 container.innerHTML =
-                    '<div class="message">No incidents found.</div>';
+                    '<div class="message">No Honeypot incidents found.</div>';
 
                 return;
+
             }
 
 
-            const latest =
+            container.innerHTML =
                 incidents
                     .slice()
                     .reverse()
-                    .slice(0, 10);
+                    .map(
+                        incident => {
+
+                            const ad =
+                                incident.ad_event ||
+                                {};
+
+                            const sysmon =
+                                incident.sysmon_event ||
+                                {};
+
+                            const severity =
+                                incident.severity ||
+                                "UNKNOWN";
 
 
-            container.innerHTML =
-                latest.map(
-                    incident => {
+                            return `
 
-                        const ad =
-                            incident.ad_event || {};
+                                <div class="incident">
 
-                        const sysmon =
-                            incident.sysmon_event || {};
+                                    <div class="incident-top">
 
-                        const severity =
-                            incident.severity ||
-                            "UNKNOWN";
+                                        <div class="incident-title">
 
+                                            ${escapeHtml(
+                                                incident.incident_type ||
+                                                "Security Incident"
+                                            )}
 
-                        return `
-
-                        <div class="incident">
-
-                            <div class="incident-top">
-
-                                <div class="incident-title">
-
-                                    ${escapeHtml(
-                                        incident.incident_type ||
-                                        "Security Incident"
-                                    )}
-
-                                </div>
+                                        </div>
 
 
-                                <span
-                                    class="severity
-                                    ${severityClass(severity)}"
-                                >
+                                        <div class="
+                                            incident-severity
+                                            ${severityClass(severity)}
+                                        ">
 
-                                    ${escapeHtml(
-                                        severity
-                                    )}
+                                            ${escapeHtml(
+                                                severity
+                                            )}
 
-                                </span>
+                                        </div>
 
-                            </div>
-
-
-                            <div class="incident-grid">
-
-
-                                <div class="detail">
-
-                                    <div class="detail-label">
-                                        Account
                                     </div>
 
-                                    <div class="detail-value">
 
+                                    <div class="incident-details">
+
+                                        Account:
                                         ${escapeHtml(
                                             ad.username ||
                                             "Unknown"
                                         )}
 
-                                    </div>
+                                        &nbsp; | &nbsp;
 
-                                </div>
-
-
-                                <div class="detail">
-
-                                    <div class="detail-label">
-                                        Event
-                                    </div>
-
-                                    <div class="detail-value">
-
+                                        Source IP:
                                         ${escapeHtml(
-                                            ad.event_type ||
+                                            ad.source_ip ||
+                                            "Unknown"
+                                        )}
+
+                                        &nbsp; | &nbsp;
+
+                                        Process:
+                                        ${escapeHtml(
+                                            sysmon.process_name ||
                                             "Unknown"
                                         )}
 
                                     </div>
 
-                                </div>
+
+                                    <div class="incident-grid">
+
+                                        <div>
+
+                                            Time:
+                                            ${escapeHtml(
+                                                incident.timestamp ||
+                                                ""
+                                            )}
+
+                                        </div>
 
 
-                                <div class="detail">
+                                        <div>
 
-                                    <div class="detail-label">
-                                        Process
-                                    </div>
+                                            Event:
+                                            ${escapeHtml(
+                                                ad.event_type ||
+                                                "Unknown"
+                                            )}
 
-                                    <div class="detail-value">
-
-                                        ${escapeHtml(
-                                            sysmon.image ||
-                                            "Unknown"
-                                        )}
-
-                                    </div>
-
-                                </div>
-
-
-                                <div class="detail">
-
-                                    <div class="detail-label">
-                                        Workstation
-                                    </div>
-
-                                    <div class="detail-value">
-
-                                        ${escapeHtml(
-                                            ad.workstation ||
-                                            "Unknown"
-                                        )}
+                                        </div>
 
                                     </div>
 
                                 </div>
 
+                            `;
 
-                            </div>
-
-                        </div>
-
-                        `;
-
-                    }
-                )
-                .join("");
+                        }
+                    )
+                    .join("");
 
 
         } catch (error) {
 
             console.error(
-                "Incident error:",
+                "Honeypot incident error:",
                 error
             );
 
             container.innerHTML =
-                '<div class="message error">Unable to load incidents from the API.</div>';
+                '<div class="message error">Unable to load Honeypot incidents.</div>';
 
         }
 
@@ -864,18 +1082,23 @@
                 "adEventList"
             );
 
+
         try {
 
             const response =
                 await fetch(
-                    API + "/events/ad"
+                    `${API}/events/ad`
                 );
 
+
             if (!response.ok) {
+
                 throw new Error(
                     "AD event request failed"
                 );
+
             }
+
 
             const events =
                 await response.json();
@@ -887,6 +1110,7 @@
                     '<div class="message">No AD events.</div>';
 
                 return;
+
             }
 
 
@@ -898,61 +1122,67 @@
 
 
             container.innerHTML =
-                latest.map(
-                    event => {
+                latest
+                    .map(
+                        event => `
 
-                        return `
+                            <div class="event">
 
-                        <div class="event">
+                                <div class="event-main">
 
-                            <div class="event-main">
+                                    <div class="event-name">
 
-                                <div class="event-name">
+                                        ${escapeHtml(
+                                            event.event_type ||
+                                            "AD Event"
+                                        )}
 
-                                    ${escapeHtml(
-                                        event.event_type ||
-                                        "AD Event"
-                                    )}
+                                    </div>
+
+
+                                    <div class="event-time">
+
+                                        ${escapeHtml(
+                                            event.timestamp ||
+                                            ""
+                                        )}
+
+                                    </div>
 
                                 </div>
 
-                                <div class="event-time">
 
+                                <div class="event-details">
+
+                                    Account:
                                     ${escapeHtml(
-                                        event.timestamp ||
-                                        ""
+                                        event.username ||
+                                        "Unknown"
+                                    )}
+
+                                    &nbsp; | &nbsp;
+
+                                    Source IP:
+                                    ${escapeHtml(
+                                        event.source_ip ||
+                                        "Unknown"
+                                    )}
+
+                                    &nbsp; | &nbsp;
+
+                                    Severity:
+                                    ${escapeHtml(
+                                        event.severity ||
+                                        "Unknown"
                                     )}
 
                                 </div>
 
                             </div>
 
-
-                            <div class="event-details">
-
-                                Account:
-                                ${escapeHtml(
-                                    event.username ||
-                                    "Unknown"
-                                )}
-
-                                &nbsp; | &nbsp;
-
-                                Severity:
-                                ${escapeHtml(
-                                    event.severity ||
-                                    "Unknown"
-                                )}
-
-                            </div>
-
-                        </div>
-
-                        `;
-
-                    }
-                )
-                .join("");
+                        `
+                    )
+                    .join("");
 
 
         } catch (error) {
@@ -981,18 +1211,23 @@
                 "sysmonEventList"
             );
 
+
         try {
 
             const response =
                 await fetch(
-                    API + "/events/sysmon"
+                    `${API}/events/sysmon`
                 );
 
+
             if (!response.ok) {
+
                 throw new Error(
                     "Sysmon request failed"
                 );
+
             }
+
 
             const events =
                 await response.json();
@@ -1004,6 +1239,7 @@
                     '<div class="message">No Sysmon events.</div>';
 
                 return;
+
             }
 
 
@@ -1015,53 +1251,60 @@
 
 
             container.innerHTML =
-                latest.map(
-                    event => {
+                latest
+                    .map(
+                        event => `
 
-                        return `
+                            <div class="event">
 
-                        <div class="event">
+                                <div class="event-main">
 
-                            <div class="event-main">
+                                    <div class="event-name">
 
-                                <div class="event-name">
+                                        ${escapeHtml(
+                                            event.process_name ||
+                                            event.event_type ||
+                                            "Process Event"
+                                        )}
 
-                                    ${escapeHtml(
-                                        event.event_type ||
-                                        "PROCESS_CREATE"
-                                    )}
+                                    </div>
+
+
+                                    <div class="event-time">
+
+                                        ${escapeHtml(
+                                            event.timestamp ||
+                                            ""
+                                        )}
+
+                                    </div>
 
                                 </div>
 
-                                <div class="event-time">
 
+                                <div class="event-details">
+
+                                    PID:
                                     ${escapeHtml(
-                                        event.timestamp ||
-                                        ""
+                                        event.process_id ||
+                                        "Unknown"
+                                    )}
+
+                                    &nbsp; | &nbsp;
+
+                                    User:
+                                    ${escapeHtml(
+                                        event.user ||
+                                        "Unknown"
                                     )}
 
                                 </div>
 
                             </div>
 
-
-                            <div class="event-details">
-
-                                Process:
-                                ${escapeHtml(
-                                    event.image ||
-                                    "Unknown"
-                                )}
-
-                            </div>
-
-                        </div>
-
-                        `;
-
-                    }
-                )
-                .join("");
+                        `
+                    )
+                    .join("");
 
 
         } catch (error) {
@@ -1080,7 +1323,328 @@
 
 
     /* =========================================
-       REFRESH
+       SSH INCIDENTS
+    ========================================= */
+
+    async function loadSSHIncidents() {
+
+        const table =
+            document.getElementById(
+                "sshIncidentTable"
+            );
+
+
+        try {
+
+            const response =
+                await fetch(
+                    `${API}/incidents`
+                );
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "SSH incidents request failed"
+                );
+
+            }
+
+
+            const data =
+                await response.json();
+
+
+            /*
+                Your SSH API returns an object
+                containing the incidents array.
+            */
+
+            const incidents =
+                data.incidents || [];
+
+
+            if (!incidents.length) {
+
+                table.innerHTML = `
+
+                    <tr>
+
+                        <td colspan="6">
+                            No SSH incidents
+                        </td>
+
+                    </tr>
+
+                `;
+
+                return;
+
+            }
+
+
+            table.innerHTML =
+                incidents
+                    .slice()
+                    .reverse()
+                    .slice(0, 10)
+                    .map(
+                        incident => `
+
+                            <tr>
+
+                                <td>
+
+                                    ${escapeHtml(
+                                        incident.source_ip ||
+                                        "Unknown"
+                                    )}
+
+                                </td>
+
+
+                                <td>
+
+                                    ${escapeHtml(
+                                        incident.username ||
+                                        "Unknown"
+                                    )}
+
+                                </td>
+
+
+                                <td>
+
+                                    ${escapeHtml(
+                                        incident.attempts ??
+                                        "0"
+                                    )}
+
+                                </td>
+
+
+                                <td>
+
+                                    ${escapeHtml(
+                                        incident.severity ||
+                                        "Unknown"
+                                    )}
+
+                                </td>
+
+
+                                <td>
+
+                                    ${escapeHtml(
+                                        incident.action ||
+                                        "UNKNOWN"
+                                    )}
+
+                                </td>
+
+
+                                <td>
+
+                                    ${escapeHtml(
+                                        incident.timestamp ||
+                                        ""
+                                    )}
+
+                                </td>
+
+                            </tr>
+
+                        `
+                    )
+                    .join("");
+
+
+        } catch (error) {
+
+            console.error(
+                "SSH incidents error:",
+                error
+            );
+
+
+            table.innerHTML = `
+
+                <tr>
+
+                    <td colspan="6">
+                        Unable to load SSH incidents
+                    </td>
+
+                </tr>
+
+            `;
+
+        }
+
+    }
+
+
+    /* =========================================
+       BLOCKED IPs
+    ========================================= */
+
+    async function loadBlockedIPs() {
+
+        const table =
+            document.getElementById(
+                "blocked-ip-table"
+            );
+
+        const count =
+            document.getElementById(
+                "blocked-count"
+            );
+
+
+        try {
+
+            const response =
+                await fetch(
+                    `${API}/blocked-ips`
+                );
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Blocked IP request failed"
+                );
+
+            }
+
+
+            const data =
+                await response.json();
+
+
+            count.textContent =
+                `${data.count ?? 0} blocked`;
+
+
+            if (!data.blocked_ips ||
+                data.blocked_ips.length === 0) {
+
+                table.innerHTML = `
+
+                    <tr>
+
+                        <td colspan="6">
+                            No blocked IPs
+                        </td>
+
+                    </tr>
+
+                `;
+
+                return;
+
+            }
+
+
+            table.innerHTML =
+                data.blocked_ips
+                    .map(
+                        ip => `
+
+                            <tr>
+
+                                <td>
+
+                                    ${escapeHtml(
+                                        ip.source_ip ||
+                                        "Unknown"
+                                    )}
+
+                                </td>
+
+
+                                <td>
+
+                                    ${escapeHtml(
+                                        ip.attempts ??
+                                        "0"
+                                    )}
+
+                                </td>
+
+
+                                <td>
+
+                                    ${escapeHtml(
+                                        ip.severity ||
+                                        "Unknown"
+                                    )}
+
+                                </td>
+
+
+                                <td>
+
+                                    ${escapeHtml(
+                                        ip.ban_duration ??
+                                        "0"
+                                    )}s
+
+                                </td>
+
+
+                                <td>
+
+                                    ${escapeHtml(
+                                        ip.last_attack ||
+                                        ""
+                                    )}
+
+                                </td>
+
+
+                                <td>
+
+                                    <span class="status-blocked">
+                                        BLOCKED
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                        `
+                    )
+                    .join("");
+
+
+        } catch (error) {
+
+            console.error(
+                "Blocked IP error:",
+                error
+            );
+
+
+            table.innerHTML = `
+
+                <tr>
+
+                    <td colspan="6">
+                        Unable to load blocked IPs
+                    </td>
+
+                </tr>
+
+            `;
+
+        }
+
+    }
+
+
+    /* =========================================
+       REFRESH EVERYTHING
     ========================================= */
 
     async function refreshDashboard() {
@@ -1089,11 +1653,15 @@
 
             loadStatistics(),
 
-            loadIncidents(),
+            loadHoneypotIncidents(),
 
             loadADEvents(),
 
-            loadSysmonEvents()
+            loadSysmonEvents(),
+
+            loadSSHIncidents(),
+
+            loadBlockedIPs()
 
         ]);
 
@@ -1116,8 +1684,6 @@
 
     /*
         Refresh every 5 seconds.
-        This means new incidents generated
-        by the honeypot will appear automatically.
     */
 
     setInterval(
@@ -1127,5 +1693,7 @@
 
 </script>
 
+
 </body>
+
 </html>
